@@ -156,7 +156,7 @@ class EMGuassian(EMAbstract):
         self.prior_variance_tensor = torch.tensor(self.prior_variance, dtype=torch.float32)
         self.prior_mean_tensor = torch.tensor(self.prior_mean, dtype=torch.float32)
         self.learning_rate = learning_rate
-        self._data_loader = data_loader if data_loader is not None else self.load_behavioral_data
+        self._data_loader = data_loader
     
     def loadData(self, file_path: str, subject_col: str = 'subject_id',
                             state_col: str = 'state', action_col: str = 'action',
@@ -335,7 +335,7 @@ class EMGuassian(EMAbstract):
         """
         if isinstance(behavioral_data, str):
             loader = data_loader if data_loader is not None else self._data_loader
-            if not callable(loader):
+            if loader == None or not callable(loader):
                 raise TypeError("data_loader must be a callable")
             behavioral_data = loader(behavioral_data, **load_kwargs)
         else:
