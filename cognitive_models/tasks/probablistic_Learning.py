@@ -1,10 +1,10 @@
 import numpy as np
 import random
-from .base_tasks import MDP, State, Action
+from .base_tasks import *
 from typing import Tuple, List
 from numpy.typing import NDArray
 
-class PL(MDP):
+class PL(TabularMDPRewardTask):
     """Probablistic Learning Task in the Multiple Dissociations 
     Between Comorbid Depression and Anxiety on 
     Reward and Punishment Processing: Evidence From Computationally Informed EEG
@@ -43,7 +43,7 @@ class PL(MDP):
         return self.indexes_to_state_action_map[(state, action)]
     
 
-    def get_reward(self, state: int, action: int) -> float:
+    def reward(self, state: int, action: int) -> float:
         """Return the reward for a given state-action pair."""
         state_name,action_name = self.translator(state,action)
         reward_values = list(self.CONTEXTS[state_name][action_name].keys())

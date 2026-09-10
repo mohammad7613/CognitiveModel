@@ -1,12 +1,12 @@
 from abc import ABC, abstractmethod
 from cognitive_models.learning.base_learning import RLLearning
-from cognitive_models.tasks.base_tasks import MDP, State, Action
+from cognitive_models.tasks.base_tasks import BaseMDPTask, State, Action
 import numpy as np
 from numpy.typing import NDArray
 
 
 class AbstractQL(RLLearning, ABC):
-    def __init__(self, mdp: MDP,states: NDArray):
+    def __init__(self, mdp: BaseMDPTask,states: NDArray):
         super().__init__(mdp)
         self.states = states
 
@@ -59,7 +59,7 @@ class AbstractQL(RLLearning, ABC):
 
 ### **QL_RL (inherits from AbstractQL)**
 class QL_RL(AbstractQL):
-    def __init__(self, mdp: MDP, states: NDArray,rho: float = 1.0, epsilon: float = 0.1, irreducible_noise: float = 0.1, bias: float = 0):
+    def __init__(self, mdp: BaseMDPTask, states: NDArray,rho: float = 1.0, epsilon: float = 0.1, irreducible_noise: float = 0.1, bias: float = 0):
         super().__init__(mdp,states)
         self.irreducible_noise: float = irreducible_noise
         self.bias: float = bias
@@ -104,7 +104,7 @@ class QL_RL(AbstractQL):
 
 ### **QL1_RL (inherits from AbstractQL)**
 class QL1_RL(AbstractQL):
-    def __init__(self, mdp: MDP, states: NDArray,alphaP: float = 0.1, alphaN: float = 0.1):
+    def __init__(self, mdp: BaseMDPTask, states: NDArray,alphaP: float = 0.1, alphaN: float = 0.1):
         super().__init__(mdp,states)
         self.alphaP: float = alphaP
         self.alphaN: float = alphaN

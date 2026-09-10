@@ -183,3 +183,7 @@ pyrightconfig.json
 
 GeneratePredictionError.ipynb
 TestFittingAnalysis.ipynb
+
+
+# pdf files
+*.pdf
